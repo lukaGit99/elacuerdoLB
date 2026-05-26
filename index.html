@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LB FO ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(
+        180deg,
+        #d7d3f5 0%,
+        #f2d9d5 50%,
+        #fff4eb 100%
+    );
+    font-family:'Inter', sans-serif;
+    color:#4b4453;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,.75);
+    backdrop-filter: blur(10px);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+h1{
+    font-family:'Playfair Display', serif;
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    letter-spacing:2px;
+    margin-bottom:40px;
+    color:#6d6675;
+}
+
+.main{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+}
+
+.progress-container{
+    position:relative;
+    width:280px;
+    height:280px;
+}
+
+svg{
+    transform:rotate(-90deg);
+}
+
+.circle-bg{
+    fill:none;
+    stroke:#ece6e2;
+    stroke-width:14;
+}
+
+.circle{
+    fill:none;
+    stroke:#8b84d7;
+    stroke-width:14;
+    stroke-linecap:round;
+    transition:1s ease;
+}
+
+.center{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+.percent{
+    font-size:3rem;
+    font-weight:600;
+}
+
+.label{
+    text-align:center;
+    max-width:180px;
+    color:#6d6675;
+}
+
+.stats{
+    display:grid;
+    gap:20px;
+}
+
+.stat{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    min-width:240px;
+    box-shadow:0 10px 20px rgba(0,0,0,.05);
+}
+
+.stat h3{
+    font-size:.9rem;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:#8a8392;
+    margin-bottom:8px;
+}
+
+.stat p{
+    font-size:2rem;
+    font-weight:600;
+}
+
+.footer{
+    margin-top:35px;
+    text-align:center;
+}
+
+.quote{
+    margin-top:20px;
+    font-style:italic;
+    color:#7d7485;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <h1>23 Oct 2028</h1>
+    <p class="subtitle">Día de nuestro acuerdo</p>
+
+    <div class="main">
+
+        <div class="progress-container">
+            <svg width="280" height="280">
+                <circle class="circle-bg" cx="140" cy="140" r="120"></circle>
+                <circle id="progressCircle"
+                        class="circle"
+                        cx="140"
+                        cy="140"
+                        r="120">
+                </circle>
+            </svg>
+
+            <div class="center">
+                <div id="percent" class="percent">0%</div>
+                <div class="label">del camino recorrido</div>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>Días transcurridos</h3>
+                <p id="elapsed">0</p>
+            </div>
+
+            <div class="stat">
+                <h3>Días restantes</h3>
+                <p id="remaining">0</p>
+            </div>
+
+            <div class="stat">
+                <h3>Día del compromiso</h3>
+                <p style="font-size:1.4rem">23/10/2028</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <div id="today"></div>
+
+        <div class="quote">
+            “un acuerdo inesperado que puede cambiar nuestra vida”
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const startDate = new Date('2025-10-23');
+const endDate = new Date('2028-10-23');
+const today = new Date();
+
+const totalDays = Math.floor(
+    (endDate - startDate) / (1000 * 60 * 60 * 24)
+);
+
+const elapsedDays = Math.max(
+    0,
+    Math.floor(
+        (today - startDate) / (1000 * 60 * 60 * 24)
+    )
+);
+
+const remainingDays = Math.max(
+    0,
+    Math.ceil(
+        (endDate - today) / (1000 * 60 * 60 * 24)
+    )
+);
+
+const percentage = Math.min(
+    100,
+    (elapsedDays / totalDays) * 100
+);
+
+document.getElementById("elapsed").textContent =
+    elapsedDays.toLocaleString();
+
+document.getElementById("remaining").textContent =
+    remainingDays.toLocaleString();
+
+document.getElementById("percent").textContent =
+    percentage.toFixed(1) + "%";
+
+document.getElementById("today").textContent =
+    "Hoy: " + today.toLocaleDateString("es-CO");
+
+const radius = 120;
+const circumference = 2 * Math.PI * radius;
+
+const circle =
+    document.getElementById("progressCircle");
+
+circle.style.strokeDasharray = circumference;
+
+circle.style.strokeDashoffset =
+    circumference -
+    (percentage / 100) * circumference;
+
+</script>
+
+</body>
+</html>
